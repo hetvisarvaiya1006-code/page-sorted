@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reply Link — Two Questions</title>
+  <style>
+    html,body{height:100%;margin:0}
+    body{
+      background:#E6E6FA; /* lavender */
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color:#000; /* black text */
+      text-align:center;
+    }
+    .card{
+      width:min(700px,94%);
+      padding:28px;
+      box-shadow:0 6px 20px rgba(0,0,0,0.06);
+      border-radius:12px;
+      background:transparent;
+    }
+    h1{margin:0 0 18px;font-size:20px}
+    button{
+      margin:6px;
+      padding:10px 20px;
+      border-radius:8px;
+      border:1px solid rgba(0,0,0,0.2);
+      background:#fff;
+      cursor:pointer;
+      font-weight:600;
+    }
+    textarea{
+      width:100%;
+      min-height:100px;
+      margin-top:12px;
+      padding:10px;
+      border-radius:8px;
+      border:1px solid rgba(0,0,0,0.12);
+      resize:vertical;
+      background:rgba(255,255,255,0.7);
+      color:#000;
+      font-size:15px;
+      box-sizing:border-box;
+    }
+    .thankyou{display:none;margin-top:20px;font-weight:600;}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Would you like to accept me as I am?</h1>
+    <div id="q1">
+      <button onclick="q1Answer('Yes')">Yes</button>
+      <button onclick="q1Answer('No')">No</button>
+    </div>
+
+    <div id="q2" style="display:none;">
+      <h1>Do you want to sort the things out?</h1>
+      <button onclick="q2Answer('Yes')">Yes</button>
+      <button onclick="q2Answer('No')">No</button>
+    </div>
+
+    <div id="q3" style="display:none;">
+      <h1>Do you have any problem with me?</h1>
+      <textarea id="problem" placeholder="Write your answer here..."></textarea>
+      <br>
+      <button onclick="sendMail()">Send</button>
+    </div>
+
+    <div class="thankyou" id="thankyou">💜 Thank you for your response 💜</div>
+  </div>
+
+  <script>
+    let answer1 = '', answer2 = '';
+
+    function q1Answer(ans){
+      answer1 = ans;
+      document.getElementById('q1').style.display = 'none';
+      if(ans === 'Yes'){
+        document.getElementById('q2').style.display = 'block';
+      } else {
+        sendMail();
+      }
+    }
+
+    function q2Answer(ans){
+      answer2 = ans;
+      document.getElementById('q2').style.display = 'none';
+      if(ans === 'Yes'){
+        document.getElementById('q3').style.display = 'block';
+      } else {
+        sendMail();
+      }
+    }
+
+    function sendMail(){
+      const to = 'hetvisarvaiya1006@gmail.com';
+      const subject = encodeURIComponent('Reply to your questions');
+      let body = `Would you like to accept me as I am?: ${answer1}\n`;
+      if(answer1 === 'Yes') body += `Do you want to sort the things out?: ${answer2}\n`;
+      if(answer2 === 'Yes'){
+        const problem = document.getElementById('problem').value.trim();
+        body += `Do you have any problem with me?: ${problem || 'No answer given'}\n`;
+      }
+      const bodyEnc = encodeURIComponent(body + '\n(Submitted from the reply link)');
+      window.location.href = `mailto:${to}?subject=${subject}&body=${bodyEnc}`;
+      document.getElementById('q1').style.display='none';
+      document.getElementById('q2').style.display='none';
+      document.getElementById('q3').style.display='none';
+      document.getElementById('thankyou').style.display='block';
+    }
+  </script>
+</body>
+</html>
